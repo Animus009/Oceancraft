@@ -1,0 +1,6 @@
+{
+  "name": "OCEANCRAFT",
+  "description": "A 3D ocean survival, raft-building, island exploration, pirate raid, crew management, and 500-boss adventure game with Survival, Creative Sandbox, 5v5 Team Deathmatch, and Multiplayer modes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

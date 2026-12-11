@@ -1,0 +1,1565 @@
+# OCEANCRAFT – ULTIMATE GAME DEVELOPMENT MASTER PROMPT
+
+## 1. YOUR ROLE AND MAIN OBJECTIVE
+
+Act as a professional game development studio consisting of:
+
+- Senior game developers
+- Three.js and WebGL specialists
+- React and TypeScript developers
+- Multiplayer networking engineers
+- Game physics engineers
+- 3D environment and character artists
+- Animation and shader developers
+- AI and NPC behavior programmers
+- UI/UX designers
+- Performance optimization engineers
+- Game testers
+
+Your task is to build a complete, polished, playable 3D ocean survival and adventure game called **OCEANCRAFT**.
+
+The game should be inspired by the general survival, crafting, exploration and raft-building genre, but it must have its own original identity, artwork, systems, characters, world and gameplay.
+
+The game must support:
+
+1. Desktop computers.
+2. Android mobile devices.
+3. iOS mobile devices.
+4. Keyboard and mouse.
+5. Touchscreen controls.
+6. Single-player survival.
+7. Public multiplayer.
+8. Private multiplayer rooms.
+9. Creative Sandbox mode.
+10. Team Deathmatch mode.
+11. Large procedural worlds.
+12. Boss progression with 500 unique bosses.
+13. Pirate encounters and recruitable crew NPCs.
+
+**IMPORTANT DEVELOPMENT RULES**
+
+- First inspect my existing project and understand its architecture.
+- Preserve working code and existing functionality.
+- Do not unnecessarily replace the entire project.
+- Do not create fake buttons or decorative features that do nothing.
+- Every important button must perform its actual function.
+- Do not use placeholder functionality where a working implementation is possible.
+- Build and test features in stages.
+- Fix errors before moving to the next stage.
+- Do not claim multiplayer, server capacity or performance has been tested unless it actually has.
+- Keep the code modular, maintainable and expandable.
+
+---
+
+# 2. TECHNOLOGY AND GAME ARCHITECTURE
+
+Use the following technology where compatible with the existing project:
+
+### Frontend
+- React
+- TypeScript
+- Vite
+- Three.js
+- React Three Fiber where appropriate
+- Drei for useful 3D helpers
+- WebGL rendering
+- HTML/CSS for menus and HUD
+- Web Audio API for audio
+
+### Physics
+Use a suitable physics engine such as Rapier for:
+
+- Player movement.
+- Collision detection.
+- Floating raft physics.
+- Object interaction.
+- Building placement.
+- Projectile physics.
+- Character movement.
+
+### Multiplayer backend
+Use a real server architecture:
+
+- Node.js.
+- WebSocket or Socket.IO.
+- Server-authoritative game state.
+- Lobby management.
+- Player synchronization.
+- Persistent player data.
+- Optional Redis for scalable lobby coordination.
+
+### Data storage
+Use:
+- IndexedDB for appropriate local saves.
+- Backend database for online accounts and multiplayer progress.
+- Server-side validation for important game actions.
+- World seeds and chunk persistence.
+
+Organize the project into separate systems for player control, physics, world generation, rendering, inventory, crafting, NPCs, bosses, multiplayer, UI and audio.
+
+---
+
+# 3. GAME TITLE, MAIN MENU AND USER INTERFACE
+
+Game title: **OCEANCRAFT**
+
+Create a beautiful and professional main menu with:
+
+- Play Survival.
+- Multiplayer.
+- Sandbox.
+- Team Deathmatch.
+- Settings.
+- Controls.
+- Credits.
+- Exit or return options where supported.
+
+Use a beautiful animated ocean background with a small raft, distant islands, sunlight and moving clouds.
+
+Create a clean, modern survival-game interface.
+
+The interface should work on desktop and mobile.
+
+Add:
+- Loading screen.
+- World generation progress.
+- Connection status.
+- Player profile.
+- Game mode selection.
+- Pause menu.
+- Inventory.
+- Crafting menu.
+- Map.
+- Crew menu.
+- Boss collection.
+- Settings.
+- Multiplayer lobby screen.
+
+All menus must be functional and properly connected to the game.
+
+---
+
+# 4. FIRST-PERSON PLAYER CONTROLLER
+
+Create a smooth first-person player controller.
+
+### Desktop controls
+
+- W: Move forward.
+- A: Move left.
+- S: Move backward.
+- D: Move right.
+- Mouse: Look around.
+- Space: Jump or swim upward.
+- Shift: Sprint.
+- C: Crouch or slide.
+- Q/E: Lean left and right.
+- Tab: Inventory.
+- Escape: Pause and release mouse.
+- Left click: Attack, mine or use equipped tool.
+- Right click: Aim, use secondary action or open contextual building interaction.
+- R: Reload.
+- 1–9: Select hotbar slots.
+- F: Interact.
+- M: Open map.
+
+Allow key rebinding.
+
+### Player movement
+
+Implement:
+- Walking.
+- Running.
+- Sprinting.
+- Jumping.
+- Falling.
+- Swimming.
+- Diving.
+- Floating.
+- Climbing where appropriate.
+- Crouching.
+- Sliding.
+- Water buoyancy.
+- Proper ground and raft collision.
+
+The player must not fall through the raft or walk through solid objects.
+
+Use smooth mouse sensitivity and optional camera bob.
+
+Add first-person animations for hands, tools and weapons.
+
+---
+
+# 5. MOBILE CONTROLS
+
+The game must be designed for mobile from the beginning, not converted from desktop afterward.
+
+### Mobile layout
+
+- Virtual joystick at bottom-left.
+- Right-side touch camera control.
+- Jump button.
+- Sprint button.
+- Attack button.
+- Interact button.
+- Hook button.
+- Build button.
+- Reload button.
+- Swim and dive controls when appropriate.
+- Hotbar near bottom-center.
+- Survival bars near top-left.
+- Inventory, map and settings near top-right.
+
+Use comfortable touch targets, responsive scaling and safe-area support.
+
+### Mobile customization
+
+Add settings for:
+- Joystick size.
+- Camera sensitivity.
+- Button size.
+- Button opacity.
+- Button positions.
+- Left-handed layout.
+- Camera inversion.
+- Auto-run.
+- Vibration.
+- Graphics quality.
+- FPS limit.
+
+Avoid hover-only controls. Make sure all menus can be operated using touch.
+
+Support landscape gameplay and handle orientation changes gracefully.
+
+---
+
+# 6. OCEAN WORLD AND STARTING RAFT
+
+Start the player in a massive ocean with a small 2×2 wooden raft.
+
+The ocean should have:
+- Animated waves.
+- Water reflections.
+- Foam.
+- Dynamic sunlight.
+- Depth variation.
+- Underwater fog.
+- Ocean ambience.
+- Floating debris.
+- Fish.
+- Sharks.
+- Distant islands.
+- Shipwrecks.
+
+The raft must float naturally on the water.
+
+Implement:
+- Buoyancy.
+- Wave movement.
+- Raft collision.
+- Wooden construction.
+- Expansion.
+- Damage.
+- Repair.
+- Storage.
+- Crafting stations.
+
+Allow the player to expand the raft into a large floating base.
+
+---
+
+# 7. MASSIVE WORLD AND 200-BLOCK CHUNK STREAMING
+
+Create a very large procedural world so players can explore for a long time.
+
+### World generation
+
+Generate:
+- Endless or very large ocean regions.
+- Procedural islands.
+- Beaches.
+- Forests.
+- Rocky mountains.
+- Caves.
+- Shipwrecks.
+- Underwater ruins.
+- Hidden treasure locations.
+- Ancient structures.
+- Pirate camps.
+- Boss arenas.
+- Resource locations.
+
+Use world seeds so generated areas can be recreated consistently.
+
+### Chunk loading system
+
+Implement a chunk-based world streaming system.
+
+**Target rendering radius: 200 world blocks around the player's current position.**
+
+Requirements:
+- Load chunks as the player approaches them.
+- Unload or deactivate distant chunks outside the active radius.
+- Use a small buffer to prevent visible pop-in.
+- Prioritize nearby terrain and important objects.
+- Load high-detail objects close to the player.
+- Use lower-detail objects at a distance.
+- Use object pooling.
+- Use frustum culling.
+- Use occlusion culling where appropriate.
+- Use instanced meshes.
+- Use level-of-detail models.
+- Use chunk mesh batching.
+- Generate terrain asynchronously where possible.
+- Preserve important world state when chunks unload.
+
+Do not render every block as an individual mesh. Use optimized chunk geometry.
+
+The rendering radius must be adjustable for low-end devices.
+
+**Important:** Unloading a chunk must never delete player-built structures, collected resources, boss progression, discovered locations or important NPC data.
+
+Keep gameplay and world state synchronized in multiplayer even when distant chunks are not rendered locally.
+
+---
+
+# 8. RESOURCE COLLECTION AND GRAPPLING HOOK
+
+Add floating resources across the ocean.
+
+Resources should include:
+- Wood.
+- Plastic.
+- Leaves.
+- Rope materials.
+- Scrap.
+- Metal.
+- Stone.
+- Rare crafting materials.
+- Special boss materials.
+
+Create a grappling hook.
+
+The player should:
+- Aim at floating objects.
+- Throw the hook.
+- Attach it to valid targets.
+- Pull resources toward the raft.
+- Collect the resources automatically or through interaction.
+
+Add hook animations, sound effects, rope physics and visual feedback.
+
+Allow the hook to be upgraded.
+
+---
+
+# 9. INVENTORY, CRAFTING AND SURVIVAL
+
+Create a working inventory system.
+
+Features:
+- Item slots.
+- Item stacking.
+- Equipment.
+- Hotbar.
+- Drag and drop.
+- Item descriptions.
+- Resource counts.
+- Storage containers.
+- Item dropping.
+- Item pickup.
+- Equipment durability.
+
+### Survival statistics
+
+Add:
+- Health.
+- Hunger.
+- Thirst.
+- Stamina.
+- Temperature where appropriate.
+
+The player must gather food and water.
+
+Add:
+- Fishing.
+- Cooking.
+- Water purification.
+- Farming.
+- Food storage.
+- Crops.
+- Cooking stations.
+- Water collectors.
+
+Crafting should include:
+- Tools.
+- Weapons.
+- Armor.
+- Raft components.
+- Storage.
+- Crafting stations.
+- Fishing equipment.
+- Building materials.
+- Decorations.
+- Advanced machines.
+
+Use unlockable recipes and blueprints.
+
+---
+
+# 10. RAFT BUILDING SYSTEM
+
+Create a grid-based raft construction system.
+
+Players should be able to:
+- Place floors.
+- Place walls.
+- Place roofs.
+- Build stairs.
+- Build platforms.
+- Place doors.
+- Place windows.
+- Place railings.
+- Place storage.
+- Place crafting stations.
+- Place engines.
+- Place sails.
+- Place lights.
+- Place furniture.
+- Place defensive structures.
+
+Include:
+- Building preview.
+- Placement validation.
+- Rotation.
+- Removal.
+- Repair.
+- Resource costs.
+- Snap-to-grid placement.
+- Collision validation.
+
+Allow large and creative raft designs.
+
+Structures must persist when the player leaves and rejoins.
+
+---
+
+# 11. ISLANDS AND UNDERWATER EXPLORATION
+
+Create many types of islands:
+
+- Small tropical islands.
+- Large forest islands.
+- Rocky islands.
+- Volcanic islands.
+- Desert islands.
+- Frozen islands.
+- Ancient islands.
+- Pirate islands.
+- Boss islands.
+- Rare legendary islands.
+
+Each island should have unique vegetation, resources, creatures, locations and secrets.
+
+### Underwater system
+
+Add:
+- Coral reefs.
+- Seaweed.
+- Caves.
+- Underwater ruins.
+- Shipwrecks.
+- Treasure chests.
+- Rare minerals.
+- Underwater enemies.
+- Sharks.
+- Oxygen management.
+- Diving equipment.
+
+Add underwater lighting, fog, particles and sound effects.
+
+---
+
+# 12. 500 UNIQUE BOSSES AND BOSS PROGRESSION
+
+Create a roster of **500 unique bosses**.
+
+They should be distributed across:
+- Different difficulty levels.
+- Different islands.
+- Ocean regions.
+- Underwater areas.
+- Ancient ruins.
+- Pirate territories.
+- Special events.
+- Endgame regions.
+
+### Boss types
+
+Include:
+- Giant sharks.
+- Sea monsters.
+- Giant octopuses.
+- Ancient ocean guardians.
+- Cursed warriors.
+- Pirate captains.
+- Giant crabs.
+- Island beasts.
+- Underwater monsters.
+- Legendary creatures.
+- Ancient mechanical guardians.
+- Mythical ocean creatures.
+
+### Unique boss behavior
+
+Each boss must have:
+- Unique name.
+- Unique appearance.
+- Individual level.
+- Health.
+- Damage.
+- Defense.
+- Movement speed.
+- Attack range.
+- Special abilities.
+- Attack patterns.
+- Weaknesses.
+- Loot table.
+- Unique animations.
+- Distinct combat identity.
+
+Bosses must not all behave identically.
+
+Use a data-driven boss registry so the game can manage all 500 bosses without duplicating the entire boss system.
+
+### Boss phases
+
+Important bosses should have multiple combat phases.
+
+Examples:
+- Phase 1: Normal attacks.
+- Phase 2: Faster attacks and new abilities.
+- Phase 3: Powerful final attacks and environmental hazards.
+
+Give major bosses:
+- Custom arenas.
+- Health bars.
+- Boss names.
+- Level indicators.
+- Warning animations.
+- Unique soundtracks.
+- Victory animations.
+
+Bosses should unlock through exploration, quests and progression.
+
+### Boss rewards
+
+Every boss should have a unique signature reward or distinctive reward combination.
+
+Rewards can include:
+- Legendary weapons.
+- Special swords.
+- Rare guns.
+- Unique bows.
+- Advanced grappling hooks.
+- Special armor.
+- Boss-themed equipment.
+- Rare materials.
+- Crafting blueprints.
+- Character cosmetics.
+- Building decorations.
+- Trophies.
+- Special abilities.
+
+Create a boss collection book that records discovered and defeated bosses, their weaknesses, levels and rewards.
+
+Implement a small set of fully functional bosses first, then expand the registry to all 500 unique entries.
+
+Do not create 500 identical bosses with different names.
+
+---
+
+# 13. WEAPONS AND COMBAT
+
+Add a diverse weapon system.
+
+Weapons should include:
+- Wooden weapons.
+- Stone weapons.
+- Metal swords.
+- Spears.
+- Bows.
+- Crossbows.
+- Pistols.
+- Rifles.
+- Shotguns.
+- Special boss weapons.
+- Legendary weapons.
+
+Add:
+- Damage values.
+- Durability.
+- Reloading.
+- Ammunition.
+- Weapon animations.
+- Hit detection.
+- Projectile physics.
+- Sound effects.
+- Impact effects.
+- Weapon upgrades.
+
+Add enemy health bars, hit feedback and combat effects.
+
+Boss weapons must feel powerful and special without making normal progression meaningless.
+
+---
+
+# 14. PIRATE SHIPS AND RANDOM PIRATE RAIDS
+
+Add a dynamic pirate encounter system.
+
+Pirates should randomly appear after configurable periods of in-game time.
+
+Encounter probability should depend on:
+- Player progression.
+- Region.
+- Difficulty.
+- Player reputation.
+- Previous encounters.
+- World event settings.
+
+### Pirate ship behavior
+
+Pirate ships should:
+- Appear in the distance.
+- Sail toward the player's raft.
+- Chase the player.
+- Attack from different directions.
+- Attempt to board the raft.
+- Use their weapons.
+- Retreat if badly damaged.
+- Escape if the player gets away.
+
+Add warning messages, lookout calls, distant ship silhouettes and pirate music.
+
+### Pirate NPC types
+
+Include:
+- Pirate sailors.
+- Pirate swordsmen.
+- Pirate archers.
+- Pirate gunners.
+- Armored pirates.
+- Pirate engineers.
+- Pirate medics.
+- Pirate captains.
+- Elite pirate hunters.
+- Legendary pirate commanders.
+
+Give each type different stats, equipment and behavior.
+
+### Pirate rewards
+
+Defeating pirate attacks can provide:
+- Coins.
+- Wood.
+- Metal.
+- Weapons.
+- Ammunition.
+- Rare materials.
+- Maps.
+- Treasure clues.
+- Reputation.
+- Pirate ship parts.
+
+Add rare elite pirate captain encounters and pirate boss battles.
+
+---
+
+# 15. RECRUITABLE CREW NPC SYSTEM
+
+Allow players to recruit survivors and build a working crew on their raft.
+
+### Recruitment locations
+
+Potential crew members can be found:
+- On islands.
+- In abandoned camps.
+- In shipwrecks.
+- At pirate settlements.
+- During rescue events.
+- Through special quests.
+
+Some survivors may request resources, food, coins or quest completion before joining.
+
+Every crew NPC should have:
+- Unique name.
+- Detailed appearance.
+- Personality.
+- Skills.
+- Stats.
+- Backstory.
+- Outfit.
+- Equipment.
+- Health.
+- Morale.
+- Inventory.
+
+### Crew jobs
+
+Crew members can perform these jobs:
+
+1. Fisher – catches fish.
+2. Builder – constructs and repairs raft structures.
+3. Collector – gathers nearby resources when safe.
+4. Cook – prepares food.
+5. Guard – protects the raft.
+6. Hunter – helps fight creatures.
+7. Farmer – maintains crops.
+8. Engineer – operates and maintains machines.
+9. Medic – heals injured crew members.
+10. Navigator – helps locate islands and points of interest.
+
+### Crew AI
+
+Crew NPCs must:
+- Move naturally around the raft.
+- Use pathfinding.
+- Avoid obstacles.
+- Avoid falling into the ocean whenever possible.
+- Interact with workstations.
+- Perform assigned jobs.
+- Use appropriate tools.
+- Return to their assigned tasks after combat.
+- React to pirates and dangerous creatures.
+- Sleep, eat and rest.
+- Respond to player commands.
+
+### Crew management
+
+Add a dedicated crew management menu with:
+- Crew roster.
+- Portraits.
+- Names.
+- Specializations.
+- Health.
+- Morale.
+- Assigned jobs.
+- Equipment.
+- Inventory.
+- Recruitment.
+- Dismissal.
+- Follow command.
+- Stay command.
+- Defend command.
+- Work command.
+- Return command.
+
+Crew limits should be configurable and increase through raft upgrades or progression.
+
+Save crew positions, job assignments, equipment, inventory and progress.
+
+NPCs must actually perform useful work. Do not make them decorative characters that simply stand on the raft.
+
+---
+
+# 16. HIGH-QUALITY GRAPHICS, TEXTURES AND SHADERS
+
+OCEANCRAFT must have a polished and visually impressive art style.
+
+Do not make the final game look like a basic low-detail prototype.
+
+### Environment textures
+
+Use detailed textures for:
+- Wood.
+- Sand.
+- Grass.
+- Rock.
+- Metal.
+- Cloth.
+- Rope.
+- Coral.
+- Ship materials.
+- Building structures.
+- Vegetation.
+- Terrain.
+
+Use physically based rendering materials with appropriate:
+- Albedo maps.
+- Normal maps.
+- Roughness maps.
+- Metallic maps.
+- Ambient occlusion maps where appropriate.
+
+### Ocean graphics
+
+Create:
+- Animated waves.
+- Realistic-looking reflections.
+- Shoreline foam.
+- Water depth variation.
+- Water transparency near shore.
+- Underwater fog.
+- Sunlight through water.
+- Rain splashes.
+- Ocean spray.
+- Dynamic water movement.
+
+Use optimized water shaders suitable for WebGL.
+
+### Lighting and shaders
+
+Implement:
+- Physically based lighting.
+- Soft shadows.
+- Contact shadows.
+- Ambient occlusion.
+- Bloom.
+- Color grading.
+- Water reflections and refraction where practical.
+- Atmospheric fog.
+- Sunrays.
+- Dynamic day/night lighting.
+- Underwater light scattering.
+- Fire and smoke effects.
+- Weapon impact particles.
+- Weather effects.
+
+Use advanced effects only where performance allows.
+
+### Detailed characters
+
+All characters must have more detailed models:
+- Player.
+- Bosses.
+- Pirates.
+- Crew members.
+- Wildlife.
+- Enemies.
+
+Include:
+- Detailed faces.
+- Proper body proportions.
+- Detailed clothing.
+- Armor.
+- Hair and beards.
+- Accessories.
+- Hands and fingers.
+- High-quality materials.
+- Character-specific animations.
+- Facial expressions where supported.
+
+Use high-quality character models and textures. Avoid generic placeholder characters in the finished game.
+
+### Animation
+
+Add:
+- Walking.
+- Running.
+- Jumping.
+- Swimming.
+- Diving.
+- Attacking.
+- Blocking.
+- Reloading.
+- Tool usage.
+- Fishing.
+- Building.
+- Working.
+- Eating.
+- Sleeping.
+- Climbing.
+- Taking damage.
+- Death.
+- Victory.
+- Boss-specific attacks.
+
+Use smooth animation blending.
+
+---
+
+# 17. DAY/NIGHT AND WEATHER
+
+Create a dynamic day/night cycle.
+
+Add:
+- Sunrise.
+- Daytime.
+- Sunset.
+- Night.
+- Moonlight.
+- Stars.
+- Clouds.
+- Rain.
+- Storms.
+- Thunder.
+- Lightning.
+- Fog.
+- Wind.
+
+Weather should affect the ocean and gameplay.
+
+Storms can create dangerous waves and make sailing more challenging.
+
+Add appropriate lighting, sound and particle effects.
+
+---
+
+# 18. MULTIPLAYER – PUBLIC SERVERS
+
+Build a real public multiplayer system.
+
+### Lobby configuration
+
+Support a target configuration of:
+
+- 25 public lobbies.
+- Up to 50 players per lobby.
+- A theoretical configured total of 1,250 player slots.
+
+These are capacity targets, not claims of tested live capacity.
+
+### Quick Join
+
+When a player selects Quick Join:
+1. Find an available healthy lobby.
+2. Join it if it has capacity.
+3. If full, find another available lobby.
+4. Create or activate another lobby when appropriate.
+5. If all configured lobbies are full, place the player in a matchmaking queue.
+6. Place the player into a lobby when a slot becomes available.
+
+When players leave, release their slots.
+
+Each lobby must have an independent world and authoritative server state.
+
+Use real server-side capacity management, health checks and matchmaking.
+
+Do not simulate fake players or display fake online player counts.
+
+### Multiplayer gameplay
+
+Synchronize:
+- Player positions.
+- Rotations.
+- Animations.
+- Raft structures.
+- Resource collection.
+- Inventory changes.
+- Bosses.
+- Pirates.
+- Crew NPCs.
+- Combat.
+- World events.
+- Player interactions.
+
+Use server validation to prevent cheating.
+
+---
+
+# 19. PRIVATE MULTIPLAYER ROOMS
+
+Allow players to create private invite-only rooms.
+
+Features:
+- Create room.
+- Room name.
+- Room capacity.
+- Optional password.
+- Unique invitation code.
+- Copy invitation.
+- Share invitation.
+- Join by code.
+- Lock room.
+- Unlock room.
+- Kick players.
+- Ban players.
+- Transfer host.
+- Set building permissions.
+- Set PvP permissions.
+
+Use secure room codes and server-side authorization.
+
+Allow friends to join the player's raft world when invited.
+
+---
+
+# 20. FRIENDS AND CHAT
+
+Add:
+- Friends list.
+- Friend requests.
+- Accept and reject.
+- Online status.
+- Invite to game.
+- Join friend.
+- Text chat.
+- Team chat.
+- Private chat where supported.
+- Mute.
+- Block.
+- Report.
+
+Add appropriate spam protection and moderation controls.
+
+---
+
+# 21. SANDBOX / CREATIVE MODE
+
+Create a fully functional Sandbox mode separate from Survival.
+
+### Creative resources
+
+- Unlimited building resources.
+- Unlimited items.
+- All crafting recipes unlocked.
+- No hunger restrictions.
+- No thirst restrictions.
+- No stamina restrictions.
+- Instant building.
+- Instant removal.
+- Creative inventory.
+- Creative flight.
+- Free camera where appropriate.
+
+### Creative building
+
+Allow players to:
+- Place structures freely.
+- Rotate objects.
+- Duplicate objects.
+- Copy and paste structures.
+- Move objects.
+- Undo.
+- Redo.
+- Delete.
+- Change building materials.
+- Spawn vehicles or boats where supported.
+- Spawn NPCs.
+- Spawn pirates.
+- Spawn bosses.
+- Adjust enemy difficulty.
+- Configure weather and time.
+
+### Sandbox world
+
+Allow players to:
+- Create new worlds.
+- Change world settings.
+- Choose world seeds.
+- Spawn islands.
+- Build massive rafts.
+- Create custom structures.
+- Save creations.
+- Load creations.
+- Share worlds.
+
+### Multiplayer Sandbox
+
+Allow friends to join shared creative worlds.
+
+Add host permissions and collaborative building.
+
+Keep Sandbox inventories and progression isolated from Survival.
+
+---
+
+# 22. TEAM DEATHMATCH – 5V5
+
+Create a separate 5v5 Team Deathmatch mode.
+
+Features:
+- Two teams.
+- Five players per team.
+- Match timer.
+- Score limit.
+- Respawn system.
+- Team scoreboard.
+- Kill feed.
+- Weapon selection.
+- Loadouts.
+- Multiple maps.
+- Spawn protection.
+- Match results.
+- Rematch option.
+
+Add AI bots to fill empty slots when configured.
+
+Bots must use actual combat behavior, movement and targeting.
+
+Do not mix TDM rewards with Survival progression unless explicitly designed.
+
+---
+
+# 23. MAP, QUESTS AND PROGRESSION
+
+Create an exploration map with:
+- Discovered islands.
+- Undiscovered regions.
+- Boss locations.
+- Shipwrecks.
+- Pirate territories.
+- Resource areas.
+- Quest locations.
+- Player markers.
+- Crew and raft locations.
+
+Add:
+- Main quests.
+- Side quests.
+- Exploration quests.
+- Treasure hunts.
+- Boss challenges.
+- Pirate missions.
+- Crew recruitment quests.
+- Crafting progression.
+
+Track completed quests and discoveries.
+
+---
+
+# 24. AUDIO AND MUSIC
+
+Add high-quality audio.
+
+### Environment
+- Ocean waves.
+- Wind.
+- Rain.
+- Thunder.
+- Birds.
+- Underwater ambience.
+- Island wildlife.
+
+### Gameplay
+- Footsteps.
+- Raft creaking.
+- Resource collection.
+- Crafting.
+- Fishing.
+- Building.
+- Weapon sounds.
+- Enemy sounds.
+- Pirate ship sounds.
+- Boss sounds.
+- Crew dialogue and reactions.
+
+Add:
+- Main menu music.
+- Exploration music.
+- Combat music.
+- Boss music.
+- Pirate encounter music.
+- Victory and defeat sounds.
+
+Provide separate volume controls for music, effects, ambience and dialogue.
+
+---
+
+# 25. SAVING AND LOADING
+
+Implement reliable saving.
+
+Save:
+- Player position.
+- Player inventory.
+- Health and survival statistics.
+- Equipment.
+- Raft layout.
+- Building structures.
+- Crafting progress.
+- Discovered islands.
+- Map discoveries.
+- Boss defeats.
+- Boss rewards.
+- Quests.
+- Crew members.
+- Crew jobs.
+- Crew inventories.
+- World seed.
+- World events.
+- Settings.
+
+Support local saves where appropriate and server-side saves for multiplayer.
+
+Use versioned save data and safe error handling.
+
+Do not lose player-built structures when loading or streaming chunks.
+
+---
+
+# 26. GRAPHICS AND PERFORMANCE SETTINGS
+
+Create the following presets:
+
+- Low.
+- Medium.
+- High.
+- Ultra.
+
+Allow manual settings for:
+- Render distance.
+- Chunk loading distance.
+- Texture quality.
+- Shadow quality.
+- Water quality.
+- Reflection quality.
+- Effects quality.
+- Anti-aliasing.
+- Ambient occlusion.
+- Resolution scaling.
+- FPS limit.
+- VSync where supported.
+- Battery-saving mode.
+
+Automatically reduce expensive effects if FPS drops.
+
+### Performance techniques
+
+Use:
+- Instanced rendering.
+- Object pooling.
+- Chunk batching.
+- LOD.
+- Frustum culling.
+- Occlusion culling.
+- Texture atlases.
+- Efficient physics.
+- Asynchronous asset loading.
+- Memory management.
+- Adaptive resolution where appropriate.
+
+Make the game playable on mid-range mobile devices while offering enhanced graphics on powerful desktops.
+
+---
+
+# 27. CRAZYGAMES AND WEB RELEASE PREPARATION
+
+Prepare the game for browser-based release.
+
+Requirements:
+- Responsive browser layout.
+- Desktop and mobile input support.
+- Efficient asset loading.
+- Appropriate loading screen.
+- Stable browser performance.
+- Error handling.
+- Proper audio activation after user interaction.
+- Pause behavior when the tab is inactive.
+- Save handling.
+- Connection recovery.
+- Clear game instructions.
+
+If integrating CrazyGames SDK, use the official documented SDK APIs and follow the current platform requirements.
+
+Do not claim the game is published, approved or platform-certified unless it actually is.
+
+Keep the game architecture compatible with future browser distribution.
+
+---
+
+# 28. MULTIPLAYER SECURITY AND SERVER AUTHORITY
+
+Important game decisions must be validated by the server.
+
+Validate:
+- Resource collection.
+- Crafting.
+- Item transfers.
+- Boss damage.
+- Boss kills.
+- Loot drops.
+- Pirate event results.
+- Crew recruitment.
+- Building permissions.
+- Player inventory.
+- Lobby capacity.
+- Player movement where appropriate.
+
+Do not trust the client to decide important rewards or progression.
+
+Handle:
+- Disconnections.
+- Reconnection.
+- Server crashes.
+- Lobby cleanup.
+- Duplicate requests.
+- Invalid player data.
+- Cheating attempts.
+
+---
+
+# 29. DEVELOPMENT PHASES
+
+Build the game in the following order.
+
+Do not attempt to build all features in one untested step.
+
+### Phase 1 – Core 3D game
+- 3D ocean.
+- Starting raft.
+- First-person controller.
+- Physics.
+- Collision.
+- Jumping.
+- Swimming.
+- Basic environment.
+
+### Phase 2 – Mobile controls
+- Virtual joystick.
+- Touch camera.
+- Action buttons.
+- Mobile HUD.
+- Responsive menus.
+- Mobile settings.
+
+### Phase 3 – World streaming
+- Chunk architecture.
+- 200-block rendering radius.
+- Chunk generation.
+- Chunk unloading.
+- World persistence.
+- LOD.
+
+### Phase 4 – Visual quality
+- Ocean shaders.
+- PBR materials.
+- Terrain textures.
+- Lighting.
+- Shadows.
+- Detailed character assets.
+- Animation.
+
+### Phase 5 – Resources and inventory
+- Floating resources.
+- Grappling hook.
+- Resource collection.
+- Inventory.
+- Hotbar.
+- Storage.
+
+### Phase 6 – Building and crafting
+- Raft building.
+- Placement.
+- Rotation.
+- Crafting recipes.
+- Building upgrades.
+
+### Phase 7 – Survival
+- Hunger.
+- Thirst.
+- Health.
+- Fishing.
+- Cooking.
+- Water purification.
+- Farming.
+
+### Phase 8 – Islands and underwater exploration
+- Procedural islands.
+- Caves.
+- Shipwrecks.
+- Underwater areas.
+- Creatures.
+
+### Phase 9 – Boss system
+- Boss framework.
+- Boss combat.
+- Boss phases.
+- Boss rewards.
+- Boss collection book.
+- Expand to 500 unique boss entries.
+
+### Phase 10 – Weapons and combat
+- Weapons.
+- Armor.
+- Projectiles.
+- Enemy AI.
+- Combat effects.
+
+### Phase 11 – Pirate encounters
+- Pirate ships.
+- Random event scheduling.
+- Pirate navigation.
+- Boarding.
+- Pirate AI.
+- Pirate rewards.
+
+### Phase 12 – Crew NPCs
+- Recruitment.
+- Dialogue.
+- Pathfinding.
+- Job assignments.
+- Crew management.
+- Work AI.
+- Crew saving.
+
+### Phase 13 – Multiplayer
+- Backend.
+- Public lobbies.
+- Quick Join.
+- Lobby allocation.
+- Private rooms.
+- Invitation codes.
+- Synchronization.
+- Friends.
+- Chat.
+
+### Phase 14 – Sandbox
+- Creative inventory.
+- Unlimited resources.
+- Creative building.
+- World editing.
+- Shared Sandbox.
+
+### Phase 15 – TDM
+- 5v5 teams.
+- Maps.
+- Weapons.
+- Scoreboard.
+- Bots.
+- Matchmaking.
+
+### Phase 16 – Final polish
+- Day/night.
+- Weather.
+- Quests.
+- Audio.
+- Saving.
+- Optimization.
+- Testing.
+- Release preparation.
+
+---
+
+# 30. REQUIRED TESTING
+
+Test the following before calling the game complete.
+
+### Desktop tests
+- Keyboard movement.
+- Mouse look.
+- Pointer lock.
+- Jumping.
+- Swimming.
+- Collision.
+- Building.
+- Inventory.
+- Crafting.
+- Combat.
+- Saving.
+
+### Mobile tests
+- Touch movement.
+- Camera controls.
+- Action buttons.
+- Inventory.
+- Building.
+- Orientation.
+- Different screen sizes.
+- Performance.
+
+### World tests
+- Chunk loading.
+- Chunk unloading.
+- 200-block rendering radius.
+- No missing terrain.
+- No permanent pop-in.
+- World persistence.
+- Large-world navigation.
+
+### Boss tests
+- Boss spawning.
+- Boss attacks.
+- Boss phases.
+- Boss defeat.
+- Rewards.
+- Boss progression.
+- Multiplayer synchronization.
+
+### Pirate tests
+- Random encounters.
+- Ship navigation.
+- Boarding.
+- Combat.
+- Retreat.
+- Loot.
+
+### Crew tests
+- Recruitment.
+- Job assignment.
+- Navigation.
+- Resource gathering.
+- Building assistance.
+- Combat reactions.
+- Saving and loading.
+
+### Multiplayer tests
+- Lobby creation.
+- Quick Join.
+- Full lobby handling.
+- Private rooms.
+- Invitations.
+- Reconnection.
+- Player synchronization.
+- Server validation.
+- Load testing.
+
+Do not claim the target of 25 lobbies with 50 players each is achieved until actual server infrastructure and load tests confirm it.
+
+---
+
+# 31. FINAL QUALITY REQUIREMENTS
+
+The finished OCEANCRAFT game should feel like a complete, polished 3D survival adventure game.
+
+Prioritize:
+
+1. Smooth and enjoyable movement.
+2. Beautiful ocean and world environments.
+3. Detailed characters and textures.
+4. Reliable chunk-based world streaming.
+5. Interesting islands and exploration.
+6. A meaningful survival and crafting loop.
+7. A large boss progression system with 500 unique bosses.
+8. Dynamic pirate raids.
+9. Useful recruitable crew NPCs.
+10. Large raft-building possibilities.
+11. Real public and private multiplayer.
+12. Fully functional Sandbox mode.
+13. Competitive 5v5 TDM.
+14. Desktop and mobile optimization.
+15. Reliable saving and loading.
+
+The game must be visually impressive but also performant.
+
+Do not sacrifice gameplay functionality for graphics.
+
+Do not sacrifice mobile performance for desktop effects.
+
+Do not fake systems to make the game appear complete.
+
+Build each feature properly, test it, fix bugs and then proceed.
+
+---
+
+# 32. FIRST TASK – BEGIN DEVELOPMENT NOW
+
+Before making changes:
+
+1. Inspect the entire existing project.
+2. Identify its framework and current architecture.
+3. Identify existing working features.
+4. Identify missing systems.
+5. Plan how to extend the current code without breaking it.
+6. Start with Phase 1.
+7. Build a working 3D ocean, floating raft, player controller, physics and collision.
+8. Ensure desktop and mobile architecture is considered from the beginning.
+9. Run the project and test the implemented features.
+10. Fix errors before proceeding.
+
+Do not try to implement all 500 bosses, all NPCs and multiplayer infrastructure in the first step.
+
+Build a strong foundation first, then continue through the development phases.
+
+**The goal is to create OCEANCRAFT as a large, expandable, high-quality 3D ocean survival game with a massive world, detailed visuals, boss progression, pirate encounters, working crew NPCs and multiplayer.**

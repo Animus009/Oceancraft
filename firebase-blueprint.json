@@ -1,0 +1,709 @@
+{
+  "entities": {
+    "MultiplayerRoom": {
+      "title": "MultiplayerRoom",
+      "description": "A public or private OCEANCRAFT multiplayer ocean room.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "isPrivate": {
+          "type": "boolean"
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 6,
+          "pattern": "^(|[A-Z2-9]{6})$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["survival", "sandbox", "tdm"]
+        },
+        "maxPlayers": {
+          "type": "integer"
+        },
+        "hostId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "allowBuild": {
+          "type": "boolean"
+        },
+        "allowPvp": {
+          "type": "boolean"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "raftX": {
+          "type": "number"
+        },
+        "raftZ": {
+          "type": "number"
+        },
+        "raftYaw": {
+          "type": "number"
+        },
+        "raftSpeed": {
+          "type": "number"
+        },
+        "sailOpen": {
+          "type": "boolean"
+        },
+        "anchorDropped": {
+          "type": "boolean"
+        },
+        "engineRunning": {
+          "type": "boolean"
+        },
+        "weather": {
+          "type": "string",
+          "enum": ["clear", "windy", "fog", "rain", "storm", "snow", "heatwave"]
+        },
+        "timeOfDay": {
+          "type": "number"
+        },
+        "day": {
+          "type": "integer"
+        },
+        "helmsmanId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^(|[a-zA-Z0-9_\\-]+)$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "isPrivate",
+        "code",
+        "mode",
+        "maxPlayers",
+        "hostId",
+        "locked",
+        "allowBuild",
+        "allowPvp",
+        "seed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomInviteCode": {
+      "title": "RoomInviteCode",
+      "description": "Exact-lookup index mapping a 6-character invite code to a private room ID and optional SHA-256 password hash.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[A-Z2-9]{6}$"
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hostId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["survival", "sandbox", "tdm"]
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "passHash": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^(|[a-f0-9]{64})$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "roomId",
+        "hostId",
+        "name",
+        "mode",
+        "seed",
+        "passHash",
+        "createdAt"
+      ]
+    },
+    "RoomPlayer": {
+      "title": "RoomPlayer",
+      "description": "Live multiplayer avatar transform, held item, and team state for an active player in a room.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 22
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "yaw": {
+          "type": "number"
+        },
+        "pitch": {
+          "type": "number"
+        },
+        "anim": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "heldItem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "team": {
+          "type": "string",
+          "enum": ["neutral", "blue", "red"]
+        },
+        "hp": {
+          "type": "number"
+        },
+        "color": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "roomId",
+        "name",
+        "x",
+        "y",
+        "z",
+        "yaw",
+        "pitch",
+        "anim",
+        "heldItem",
+        "team",
+        "hp",
+        "color",
+        "lastSeen"
+      ]
+    },
+    "RaftBlockSync": {
+      "title": "RaftBlockSync",
+      "description": "A synchronized raft block placed in a multiplayer room.",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 64
+        },
+        "gx": {
+          "type": "integer"
+        },
+        "gy": {
+          "type": "integer"
+        },
+        "gz": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "foundation",
+            "iron_foundation",
+            "triangle_floor",
+            "triangle_iron",
+            "collection_net",
+            "wall",
+            "armor_wall",
+            "half_wall",
+            "window_wall",
+            "door_wall",
+            "archway",
+            "pillar",
+            "stairs",
+            "boarding_ramp",
+            "roof",
+            "triangle_roof",
+            "sloped_roof",
+            "railing",
+            "watchtower",
+            "engine",
+            "turbo_engine",
+            "campfire",
+            "smelter",
+            "purifier",
+            "rain_catcher",
+            "chest",
+            "cargo_crate",
+            "crop_plot",
+            "hammock",
+            "sail",
+            "wheel",
+            "anchor",
+            "cannon",
+            "ballista",
+            "lantern",
+            "flagpole",
+            "trophy_pedestal",
+            "crafting_table",
+            "radar_computer",
+            "radar_antenna",
+            "raft_prop",
+            "base_element"
+          ]
+        },
+        "rot": {
+          "type": "integer"
+        },
+        "hp": {
+          "type": "integer"
+        },
+        "propId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "elementId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "placedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "roomId",
+        "key",
+        "gx",
+        "gy",
+        "gz",
+        "type",
+        "rot",
+        "hp",
+        "placedBy",
+        "updatedAt"
+      ]
+    },
+    "RoomChatMessage": {
+      "title": "RoomChatMessage",
+      "description": "An immutable chat message sent by a player inside a multiplayer room.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["global", "team"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220
+        },
+        "ts": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "roomId",
+        "senderId",
+        "senderName",
+        "channel",
+        "text",
+        "ts",
+        "createdAt"
+      ]
+    },
+    "RoomPvpHit": {
+      "title": "RoomPvpHit",
+      "description": "A validated PvP damage hit delivered from one room member to another when PvP is enabled.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "attackerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "attackerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "damage": {
+          "type": "integer"
+        },
+        "weapon": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 28
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "roomId",
+        "attackerId",
+        "attackerName",
+        "targetId",
+        "damage",
+        "weapon",
+        "createdAt"
+      ]
+    },
+    "RoomCustomIsland": {
+      "title": "RoomCustomIsland",
+      "description": "A player-founded custom island with its landmarks, props, and base blocks shared across a room.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "peakHeight": {
+          "type": "number"
+        },
+        "biome": {
+          "type": "string",
+          "enum": ["tropical", "volcanic", "frozen", "desert", "ancient"]
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "structures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "baseBlocks": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "isHome": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "integer"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "roomId",
+        "name",
+        "x",
+        "z",
+        "radius",
+        "peakHeight",
+        "biome",
+        "seed",
+        "structures",
+        "props",
+        "baseBlocks",
+        "isHome",
+        "createdAt",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "RoomPveEvent": {
+      "title": "RoomPveEvent",
+      "description": "Shared boss and reef shark combat synchronization events inside a room.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["sync", "damage"]
+        },
+        "targetKind": {
+          "type": "string",
+          "enum": ["boss", "shark"]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "damage": {
+          "type": "integer"
+        },
+        "weaponId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "sharkHp": {
+          "type": "integer"
+        },
+        "sharkX": {
+          "type": "number"
+        },
+        "sharkZ": {
+          "type": "number"
+        },
+        "sharkState": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "bossId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "bossHp": {
+          "type": "integer"
+        },
+        "bossMaxHp": {
+          "type": "integer"
+        },
+        "bossPhase": {
+          "type": "integer"
+        },
+        "bossX": {
+          "type": "number"
+        },
+        "bossZ": {
+          "type": "number"
+        },
+        "ts": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "roomId",
+        "senderId",
+        "senderName",
+        "kind",
+        "ts",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MultiplayerRoom" },
+      "description": "Public and private multiplayer ocean rooms."
+    },
+    "/roomCodes/{code}": {
+      "schema": { "$ref": "#/entities/RoomInviteCode" },
+      "description": "Exact-lookup invite codes resolving to private rooms (list denied)."
+    },
+    "/rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/RoomPlayer" },
+      "description": "Active players in a room, keyed by Firebase Auth UID."
+    },
+    "/rooms/{roomId}/blocks/{blockId}": {
+      "schema": { "$ref": "#/entities/RaftBlockSync" },
+      "description": "Shared raft construction blocks for a room."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomChatMessage" },
+      "description": "Immutable live chat messages for a room."
+    },
+    "/rooms/{roomId}/hits/{hitId}": {
+      "schema": { "$ref": "#/entities/RoomPvpHit" },
+      "description": "PvP hit notifications scoped to target player inside a room."
+    },
+    "/rooms/{roomId}/islands/{islandId}": {
+      "schema": { "$ref": "#/entities/RoomCustomIsland" },
+      "description": "Shared player-founded custom islands and their bases for a room."
+    },
+    "/rooms/{roomId}/pveEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/RoomPveEvent" },
+      "description": "Shared boss and reef shark combat sync events for a room."
+    }
+  }
+}
